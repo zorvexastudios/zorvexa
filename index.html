@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZORVEXA STUDIOS // Official Game Studio</title>
-  <meta name="description" content="ZORVEXA STUDIOS — Independent solo game studio. Download Number Battle: Guess the Number (Official Android APK)." />
+  <meta name="description" content="ZORVEXA STUDIOS — Independent solo game studio. Get Number Battle: Guess the Number on Google Play." />
   <link rel="icon" type="image/png" href="zicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <style>
     /* =========================================================
@@ -111,7 +112,7 @@
       text-align: center;
       padding: 24px;
       gap: 22px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     #loading-overlay.hidden {
@@ -730,7 +731,7 @@
     }
 
     /* =========================================================
-       7. NUMBER BATTLE FULL DETAILS & APK DOWNLOAD VIEW
+       7. NUMBER BATTLE FULL DETAILS & PLAY STORE VIEW
        ========================================================= */
     .details-header-card {
       background: var(--bg-card);
@@ -871,6 +872,110 @@
       box-shadow: 0 0 12px rgba(244, 114, 182, 0.5);
     }
 
+    /* Achievements Help Styling in Sci-Fi HUD */
+    .guide-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hud-search {
+      flex: 1 1 250px;
+      background: rgba(10, 8, 20, 0.82);
+      border: 1px solid var(--hud-line);
+      color: var(--text-main);
+      padding: 11px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .hud-search:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 14px var(--secondary-glow);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hud-filter-btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      background: rgba(10, 8, 20, 0.72);
+      border: 1px solid var(--hud-line);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .hud-filter-btn.active,
+    .hud-filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--secondary);
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .ach-hud-card {
+      background: var(--bg-card);
+      border: 1px solid var(--hud-line);
+      padding: 16px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ach-icon-wrap {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      display: grid;
+      place-items: center;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--hud-line);
+      color: var(--secondary);
+    }
+
+    .ach-cat-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .ach-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .ach-cond {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
     .policy-frame {
       background: var(--bg-card);
       border: 1px solid var(--hud-line);
@@ -923,7 +1028,7 @@
         <a onclick="showHomeView()">Studio</a>
         <a onclick="showHomeView('#games')">Games</a>
         <a onclick="showGameDetailsView()">Number Battle</a>
-        <a onclick="showHomeView('#about')">About</a>
+        <a onclick="showGameDetailsView('#achievements-help')">Achievements</a>
         <a href="#privacy-policy">Privacy</a>
       </nav>
 
@@ -933,7 +1038,7 @@
           <span class="theme-dot" style="background:linear-gradient(135deg,#111,#F59E0B);" onclick="setTheme('obsidian-gold')" title="Black & Gold"></span>
           <span class="theme-dot" style="background:linear-gradient(135deg,#111,#EF4444);" onclick="setTheme('crimson-ops')" title="Black & Red"></span>
         </div>
-        <button class="btn-cyber" style="padding:9px 18px; font-size:0.78rem;" onclick="showGameDetailsView()">Download</button>
+        <a href="https://play.google.com/store/apps/details?id=com.zorvexa.numberbattle" target="_blank" rel="noopener noreferrer" class="btn-cyber" style="padding:9px 18px; font-size:0.78rem;">Google Play</a>
       </div>
     </div>
   </header>
@@ -958,11 +1063,11 @@
                 Where Logic Rises &amp; <span>Challengers Think</span>
               </h1>
               <p class="hero-desc">
-                An independent solo game studio engineering high-craft deduction, puzzle, and tactical mind games. Zero ads, zero data tracking, 100% offline precision.
+                An independent solo game studio engineering high-craft deduction, puzzle, and tactical mind games. Clean offline-first design with zero ads and zero data tracking.
               </p>
               <div class="hero-cta-row">
-                <button class="btn-cyber" onclick="showGameDetailsView()">Play For Free (APK)</button>
-                <a href="#games" class="btn-cyber-outline">Discover Games</a>
+                <a href="https://play.google.com/store/apps/details?id=com.zorvexa.numberbattle" target="_blank" rel="noopener noreferrer" class="btn-cyber">Get on Google Play</a>
+                <button class="btn-cyber-outline" onclick="showGameDetailsView()">Explore Number Battle</button>
               </div>
             </div>
 
@@ -980,7 +1085,7 @@
           <div class="hud-corner-meta">
             <div>STUDIO ARCHITECTURE: <strong>SOLO INDIE STUDIO</strong></div>
             <div>DEBUT TITLE: <strong>NUMBER BATTLE: GUESS THE NUMBER</strong></div>
-            <div>BUILD STATUS: <strong>DIRECT APK V1.0.0 LIVE</strong></div>
+            <div>DISTRIBUTION: <strong>GOOGLE PLAY STORE</strong></div>
           </div>
         </div>
       </section>
@@ -990,7 +1095,7 @@
         <div class="section-head">
           <div class="cyber-overline" style="margin-bottom:2px;">OFFICIAL ROSTER</div>
           <h2 class="section-title">Studio Games Catalog</h2>
-          <p class="section-subtitle">Click on a game below to view full game details and download the official Android installer.</p>
+          <p class="section-subtitle">Click on a game below to view full features, achievements help, and the Google Play Store page.</p>
         </div>
 
         <div class="games-grid">
@@ -1002,21 +1107,21 @@
             </div>
             <div class="card-body">
               <div class="status-pills">
-                <span class="hud-badge cyan">✔ Direct APK Ready (v1.0.0)</span>
-                <span class="hud-badge gold">🕒 Coming Soon to Play Store</span>
+                <span class="hud-badge cyan">✔ Available on Google Play</span>
+                <span class="hud-badge gold">57 Achievements</span>
               </div>
               <h3 class="card-title">Number Battle: Guess the Number</h3>
               <p class="card-text">
-                Crack the hidden 3-digit or 4-digit secret code using Position (P) and Number (N) deduction clues, an interactive 0–9 color scratchpad, and Pinned Solution auto-fill slots.
+                Crack 3- to 6-digit secret codes using Position (P) and Number (N) clues across Solo Duel, Pass &amp; Play, Daily Challenge, Blitz Rush, and The Vault with power-ups and unlockable themes.
               </p>
               <div class="spec-tags">
-                <span class="spec-tag">1P vs CPU</span>
-                <span class="spec-tag">2P Pass &amp; Play</span>
-                <span class="spec-tag">2P Manual Board</span>
+                <span class="spec-tag">5 Modes</span>
+                <span class="spec-tag">3–6 Digits</span>
+                <span class="spec-tag">Power-Ups</span>
                 <span class="spec-tag">100% Offline</span>
               </div>
               <div style="margin-top:8px;">
-                <span class="btn-cyber" style="width:100%;">View Game Details &amp; Download →</span>
+                <span class="btn-cyber" style="width:100%;">View Game Details &amp; Achievements →</span>
               </div>
             </div>
           </article>
@@ -1032,7 +1137,7 @@
               </div>
               <h3 class="card-title">Upcoming Logic Title</h3>
               <p class="card-text">
-                The next standalone brain-training puzzle game from ZORVEXA STUDIOS is currently in concept design following the release of Number Battle.
+                The next standalone brain-training puzzle game from ZORVEXA STUDIOS is currently in concept design following Number Battle.
               </p>
               <div class="spec-tags">
                 <span class="spec-tag">ZORVEXA Core</span>
@@ -1054,10 +1159,10 @@
             <div class="cyber-overline">ABOUT THE STUDIO</div>
             <h2 class="section-title" style="margin-bottom:12px;">Focused Engineering. Zero Bloat.</h2>
             <p style="color:var(--text-muted); margin-bottom:10px;">
-              <strong>ZORVEXA STUDIOS</strong> is an independent solo game studio built on a simple principle: mobile games should challenge your mind without harvesting your data or interrupting your focus.
+              <strong>ZORVEXA STUDIOS</strong> is an independent solo game studio built around calm, focused puzzle design without intrusive ads or data harvesting.
             </p>
             <p style="color:var(--text-muted);">
-              Every release is crafted with custom procedural audio synthesis, tactile haptic feedback, instant local match saving, and clean user interfaces.
+              Every release includes synthesized audio, haptic feedback, local match saving, and clear progression systems. Thank you to everyone who supported and inspired this journey.
             </p>
           </div>
         </div>
@@ -1067,7 +1172,7 @@
   </main>
 
   <!-- =========================================================
-       VIEW 2: NUMBER BATTLE DETAILS & APK DOWNLOAD (#game-details-view)
+       VIEW 2: NUMBER BATTLE DETAILS & ACHIEVEMENTS HELP (#game-details-view)
        ========================================================= -->
   <section id="game-details-view" class="view-section">
     <div class="container" style="padding-top:24px;">
@@ -1076,7 +1181,7 @@
         <button class="btn-cyber-outline" onclick="showHomeView('#games')">← Back to Studio Games</button>
       </div>
 
-      <!-- Main Game Header & Direct APK Download -->
+      <!-- Main Game Header & Google Play Link -->
       <div class="details-header-card">
         <img src="game_banner.png" alt="Number Battle Feature Graphic" class="details-top-banner" onerror="this.style.display='none'" />
 
@@ -1085,8 +1190,8 @@
             <img src="game_icon.png" alt="Number Battle Icon" class="details-icon-lg" onerror="this.src='zicon.png'" />
             <div>
               <div class="status-pills" style="margin-bottom:8px;">
-                <span class="hud-badge cyan">OFFICIAL STUDIO APK</span>
-                <span class="hud-badge gold">🕒 Coming Soon to Google Play Store</span>
+                <span class="hud-badge cyan">GOOGLE PLAY STORE</span>
+                <span class="hud-badge gold">5 MODES • 57 ACHIEVEMENTS</span>
               </div>
               <h1 class="section-title" style="font-size:clamp(1.4rem, 3.5vw, 2.2rem);">Number Battle: Guess the Number</h1>
               <p style="color:var(--secondary); font-family:'Rajdhani',sans-serif; font-weight:700; letter-spacing:2px; text-transform:uppercase;">
@@ -1096,20 +1201,20 @@
           </div>
 
           <div class="details-download-col">
-            <a href="https://github.com/zorvexastudios/zorvexa/releases/download/v1.0.0/number_battle.apk" download="Number_battle.apk" class="btn-cyber" style="text-align:center;">
-              ⬇ Download APK (v1.0.0)
+            <a href="https://play.google.com/store/apps/details?id=com.zorvexa.numberbattle" target="_blank" rel="noopener noreferrer" class="btn-cyber" style="text-align:center;">
+              ▶ Get on Google Play
             </a>
             <div style="text-align:center; font-size:0.8rem; color:var(--text-muted);">
-              File: <code>Number_battle.apk</code> • Direct Android Install
+              Official Google Play Listing • <code>com.zorvexa.numberbattle</code>
             </div>
           </div>
         </div>
 
         <div class="telemetry-strip">
-          <span>VERSION: <strong>1.0.0</strong></span>
-          <span>PACKAGE: <strong>com.zorvexa.numberbattle</strong></span>
-          <span>PLATFORM: <strong>ANDROID 8.0+</strong></span>
-          <span>PRIVACY: <strong>100% OFFLINE / AD-FREE</strong></span>
+          <span>MODES: <strong>SOLO, 2P, DAILY, BLITZ, VAULT</strong></span>
+          <span>DIGITS: <strong>3, 4, 5, OR 6</strong></span>
+          <span>PLATFORM: <strong>ANDROID</strong></span>
+          <span>PRIVACY: <strong>LOCAL SAVE / AD-FREE</strong></span>
         </div>
       </div>
 
@@ -1124,7 +1229,7 @@
           <h3>01 // DECODING 'P' AND 'N' CLUES</h3>
           <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:12px;">
             • <strong>N (Number):</strong> How many digits in your guess exist inside the secret number (in ANY position).<br/>
-            • <strong>P (Position):</strong> How many of those correct digits are standing in the EXACT right position.
+            • <strong>P (Position):</strong> How many of those digits are in the EXACT right position.
           </p>
           <div style="background:rgba(10,8,20,0.8); padding:14px; border:1px solid var(--hud-cyan); font-size:0.9rem;">
             <div>Secret = <strong>4 8 2</strong> &nbsp;|&nbsp; Guess = <strong>4 2 9</strong> &nbsp;→&nbsp; <strong style="color:var(--secondary);">P: 1 &nbsp;|&nbsp; N: 2</strong></div>
@@ -1137,7 +1242,7 @@
         <div class="hud-box">
           <h3>02 // INTERACTIVE 0–9 SCRATCHPAD (TAP TILES)</h3>
           <p style="color:var(--text-muted); font-size:0.94rem;">
-            Tap digits on the in-game color bar to mark your deductions: <strong>White</strong> (Untested) → <strong>Teal</strong> (Confirmed) → <strong>Pink</strong> (Eliminated). Try tapping below:
+            Tap digits on the color bar to cycle states: <strong>Default</strong> → <strong>Teal</strong> → <strong>Pink</strong>. Try tapping below:
           </p>
           <div class="tile-row">
             <span class="demo-tile state-1" onclick="cycleDemoTile(this)">4</span>
@@ -1147,43 +1252,68 @@
             <span class="demo-tile" onclick="cycleDemoTile(this)">2</span>
           </div>
           <p style="color:var(--text-muted); font-size:0.85rem;">
-            📌 <strong>Pinned Solution Slots:</strong> Lock confirmed digits into the top <code>[?]</code> boxes to auto-fill every future guess!
+            📌 <strong>Pinned Solution Slots:</strong> Lock confirmed digits into the top <code>[?]</code> slots to auto-fill future guesses!
           </p>
         </div>
       </div>
 
-      <!-- 6 Core Features -->
+      <!-- Main Game Features -->
       <div class="section-head">
         <div class="cyber-overline" style="margin-bottom:2px;">SYSTEM CAPABILITIES</div>
-        <h2 class="section-title">Game Features</h2>
+        <h2 class="section-title">Main Game Features</h2>
       </div>
 
       <div class="feature-grid">
         <div class="hud-box">
-          <h3>1P vs CPU Mode</h3>
-          <p style="color:var(--text-muted); font-size:0.93rem;">Challenge the phone's secret number generator in 3-Digit or 4-Digit mode and track your fewest-turn records.</p>
+          <h3>Five Modes &amp; 3–6 Digits</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">Play Solo Duel vs CPU, Pass &amp; Play (2P on one device with privacy curtain), Daily Challenge, Blitz Rush (60s + 15s per solve), and The Vault (10 down to 5 guesses) in 3, 4, 5, or 6 digits.</p>
         </div>
         <div class="hud-box">
-          <h3>2P Pass &amp; Play + Privacy Curtain</h3>
-          <p style="color:var(--text-muted); font-size:0.93rem;">Duel a friend on a single phone with isolated color notes and a full-screen Privacy Curtain between turns.</p>
+          <h3>10-Row Start &amp; Progressive History</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">History starts with 10 visible rows ordered from your 1st guess downward, adds rows one at a time past 10 guesses, and scrolls conditionally without jumping past empty rows.</p>
         </div>
         <div class="hud-box">
-          <h3>2P Manual Paperless Board</h3>
-          <p style="color:var(--text-muted); font-size:0.93rem;">Playing face-to-face? Left column auto-scores opponent guesses while Right column logs your guesses and P &amp; N clues.</p>
+          <h3>Power-Ups &amp; Charge Refills</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">Use Thermal Scan (even/odd digit sum), Radar Ping (eliminate up to 2 unused digits), and Position Lock (1st/2nd digit range), up to 10 charges each with daily and win refills.</p>
         </div>
         <div class="hud-box">
-          <h3>Inspect Board &amp; Secret</h3>
-          <p style="color:var(--text-muted); font-size:0.93rem;">Tap "Inspect Board &amp; Number" after winning a match to review the full guess history and secret number.</p>
+          <h3>Daily Lock &amp; Monthly Calendar</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">Completing today's shared Daily Challenge locks replay for that date and records completed (✓) and pending (✕) days on a monthly calendar.</p>
         </div>
         <div class="hud-box">
-          <h3>4 Themes + Synth Audio</h3>
-          <p style="color:var(--text-muted); font-size:0.93rem;">Switch themes anytime with real-time synthesized sound effects, haptics, and automatic match saving.</p>
+          <h3>Titles, Frames &amp; 13 Themes</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">Unlock 57 achievements, 11 titles with dedicated frames, and 13 color themes with automatic text contrast and a highlighted Start Game button.</p>
         </div>
         <div class="hud-box">
-          <h3>How to Install on Android</h3>
-          <p style="color:var(--text-muted); font-size:0.93rem;">1. Tap Download APK above. 2. Open <code>Number_battle.apk</code> and allow browser install if prompted. 3. Launch and play offline!</p>
+          <h3>Save, Resume &amp; Synth Audio</h3>
+          <p style="color:var(--text-muted); font-size:0.93rem;">Automatic match saving and resume support paired with synthesized sound effects, vibration toggles, and optional duplicate digits.</p>
         </div>
       </div>
+
+      <!-- Achievements Help Section -->
+      <div id="achievements-help" class="section-head">
+        <div class="cyber-overline" style="margin-bottom:2px;">ACHIEVEMENTS HELP</div>
+        <h2 class="section-title">All 57 Achievements &amp; Conditions</h2>
+      </div>
+
+      <div class="guide-toolbar">
+        <input
+          type="text"
+          id="ach-search"
+          class="hud-search"
+          placeholder="Search achievement name or unlock condition..."
+          oninput="renderAchievements()"
+        />
+        <div class="filter-row">
+          <button class="hud-filter-btn active" data-cat="all" onclick="setAchFilter('all', this)">All (57)</button>
+          <button class="hud-filter-btn" data-cat="accuracy" onclick="setAchFilter('accuracy', this)">Accuracy</button>
+          <button class="hud-filter-btn" data-cat="logic" onclick="setAchFilter('logic', this)">Logic</button>
+          <button class="hud-filter-btn" data-cat="victory" onclick="setAchFilter('victory', this)">Victory</button>
+          <button class="hud-filter-btn" data-cat="secret" onclick="setAchFilter('secret', this)">Secret</button>
+        </div>
+      </div>
+
+      <div id="achievements-grid" class="ach-grid"></div>
 
     </div>
   </section>
@@ -1196,19 +1326,19 @@
       <div class="policy-frame">
         <div class="cyber-overline">LEGAL &amp; COMPLIANCE</div>
         <h2 class="section-title" style="margin-bottom:6px;">Privacy Policy — Number Battle: Guess the Number</h2>
-        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">Effective Date: November 2026 • Developer: ZORVEXA STUDIOS</p>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">Effective Date: December 2026 • Developer: ZORVEXA STUDIOS</p>
 
         <h3>1. Developer &amp; Application Scope</h3>
-        <p>This Privacy Policy governs the mobile game <strong>"Number Battle: Guess the Number"</strong> (Package ID: <code>com.zorvexa.numberbattle</code>), developed and published by <strong>ZORVEXA STUDIOS</strong>.</p>
+        <p>This Privacy Policy governs the mobile game <strong>"Number Battle: Guess the Number"</strong> (Package ID: <code>com.zorvexa.numberbattle</code>), published by <strong>ZORVEXA STUDIOS</strong> on Google Play.</p>
 
-        <h3>2. Zero Data Collection &amp; Offline Operation</h3>
-        <p><strong>Number Battle: Guess the Number</strong> operates 100% offline. We do <strong>NOT</strong> collect, access, record, transmit, or share any personal or sensitive user data, device identifiers, location coordinates, or contacts. The game integrates zero third-party advertising or analytics SDKs.</p>
+        <h3>2. Local Storage &amp; Offline Play</h3>
+        <p>Game settings, statistics, unlocked achievements/titles/frames/themes, and active match saves are stored locally on your device without intrusive ads or personal data collection.</p>
 
-        <h3>3. Local Storage &amp; Data Deletion</h3>
-        <p>Game preferences, best turn statistics, and active match states are stored strictly locally on your device (<code>user://number_battle_save.cfg</code>) and never leave your phone. You can erase all local data at any time via the in-game "Reset Saved Best Scores" option, clearing app storage in Android Settings, or uninstalling the application.</p>
+        <h3>3. Data Reset &amp; Removal</h3>
+        <p>You can reset saved progress in-game via Settings, clear app storage in Android Settings, or uninstall the application at any time.</p>
 
         <h3>4. Contact Developer</h3>
-        <p>For official support or privacy inquiries, contact <strong>ZORVEXA STUDIOS</strong> at: <a href="mailto:zorvexastudios@gmail.com" style="color:var(--secondary);">artestogamer@gmail.com</a></p>
+        <p>For support or feedback, contact <strong>ZORVEXA STUDIOS</strong> at: <a href="mailto:artestogamer@gmail.com" style="color:var(--secondary);">artestogamer@gmail.com</a></p>
       </div>
     </div>
   </section>
@@ -1216,32 +1346,143 @@
   <footer>
     <div class="container">
       <img src="studio_emblem.png" alt="ZORVEXA STUDIOS" style="height:34px; width:auto; margin-bottom:12px;" onerror="this.style.display='none'" />
-      <div>© 2026 <strong>ZORVEXA STUDIOS</strong> // ALL RIGHTS RESERVED</div>
+      <div>© 2026 <strong>ZORVEXA STUDIOS</strong> // ALL RIGHTS RESERVED • <a href="mailto:artestogamer@gmail.com">artestogamer@gmail.com</a></div>
     </div>
   </footer>
 
   <script>
+    const ACHIEVEMENTS_LIST = [
+      { id: "first_contact", name: "First Contact", cat: "victory", icon: "flag", secret: false, condition: "Play your first game." },
+      { id: "code_cracker", name: "Code Cracker", cat: "logic", icon: "key-round", secret: false, condition: "Solve your first secret number." },
+      { id: "getting_warmer", name: "Getting Warmer", cat: "accuracy", icon: "award", secret: false, condition: "Get at least one digit in the code." },
+      { id: "bullseye", name: "Bullseye", cat: "accuracy", icon: "target", secret: false, condition: "Get a digit in the exact position." },
+      { id: "first_victory", name: "First Victory", cat: "victory", icon: "swords", secret: false, condition: "Win 5 games." },
+      { id: "curious_mind", name: "Curious Mind", cat: "logic", icon: "search", secret: false, condition: "Play 10 games." },
+      { id: "sharp_eyes", name: "Sharp Eyes", cat: "logic", icon: "eye", secret: false, condition: "Win a match without using power-ups." },
+      { id: "quick_thinker", name: "Quick Thinker", cat: "accuracy", icon: "zap", secret: false, condition: "Solve a puzzle within 60 seconds." },
+      { id: "welcome_aboard", name: "Welcome Aboard", cat: "logic", icon: "award", secret: false, condition: "Open How to Play / Game Rules." },
+      { id: "one_step_ahead", name: "One Step Ahead", cat: "accuracy", icon: "gem", secret: false, condition: "Solve The Vault with 1 guess left." },
+      { id: "almost_psychic", name: "Almost Psychic", cat: "logic", icon: "clover", secret: false, condition: "Solve a code in 2 guesses or fewer." },
+      { id: "beginners_luck", name: "Beginner's Luck", cat: "logic", icon: "clover", secret: false, condition: "Solve a code within 5 attempts." },
+      { id: "sharp_mind", name: "Sharp Mind", cat: "logic", icon: "brain", secret: false, condition: "Solve a code within 4 attempts." },
+      { id: "mind_reader", name: "Mind Reader", cat: "logic", icon: "eye", secret: false, condition: "Solve a code within 3 attempts." },
+      { id: "almost_there", name: "Almost There", cat: "accuracy", icon: "crosshair", secret: false, condition: "Get 3 exact positions in one guess." },
+      { id: "halfway_hero", name: "Halfway Hero", cat: "accuracy", icon: "award", secret: false, condition: "Get 2 exact positions in one guess." },
+      { id: "precision_expert", name: "Precision Expert", cat: "logic", icon: "crosshair", secret: false, condition: "Win 10 games without power-ups." },
+      { id: "the_perfectionist", name: "The Perfectionist", cat: "logic", icon: "gem", secret: false, condition: "Solve 10 games in 4 guesses or fewer." },
+      { id: "logical_genius", name: "Logical Genius", cat: "logic", icon: "brain", secret: false, condition: "Win 25 total games." },
+      { id: "master_detective", name: "Master Detective", cat: "logic", icon: "search", secret: false, condition: "Win 50 total games." },
+      { id: "flawless_logic", name: "Flawless Logic", cat: "victory", icon: "shield", secret: false, condition: "Reach a 10-win streak." },
+      { id: "unshakable_mind", name: "Unshakable Mind", cat: "victory", icon: "flame", secret: false, condition: "Reach a 25-win streak." },
+      { id: "grandmaster", name: "The Grandmaster", cat: "victory", icon: "crown", secret: false, condition: "Reach a 50-win streak." },
+      { id: "gpu_slayer", name: "GPU Slayer", cat: "victory", icon: "flame", secret: false, condition: "Win 5 Solo vs CPU matches." },
+      { id: "rival_hunter", name: "Rival Hunter", cat: "victory", icon: "shield", secret: false, condition: "Win 25 Solo vs CPU matches." },
+      { id: "dominator", name: "Dominator", cat: "victory", icon: "crown", secret: false, condition: "Win 50 Solo vs CPU matches." },
+      { id: "lucky_guess", name: "Lucky Guess", cat: "accuracy", icon: "target", secret: false, condition: "Win on your 1st guess." },
+      { id: "last_chance", name: "Last Chance", cat: "victory", icon: "flame", secret: false, condition: "Win The Vault on the final allowed guess." },
+      { id: "close_call", name: "Close Call", cat: "accuracy", icon: "crosshair", secret: false, condition: "Match all digits with 0 exact positions." },
+      { id: "comeback_king", name: "Comeback King", cat: "victory", icon: "swords", secret: false, condition: "Win after recording at least 1 loss." },
+      { id: "speed_starter", name: "Speed Starter", cat: "accuracy", icon: "zap", secret: false, condition: "Solve a puzzle within 45 seconds." },
+      { id: "lightning_mind", name: "Lightning Mind", cat: "accuracy", icon: "zap", secret: false, condition: "Solve a puzzle within 30 seconds." },
+      { id: "flash_deduction", name: "Flash Deduction", cat: "accuracy", icon: "zap", secret: false, condition: "Solve a puzzle within 20 seconds." },
+      { id: "instant_genius", name: "Instant Genius", cat: "accuracy", icon: "crown", secret: false, condition: "Solve a puzzle within 10 seconds." },
+      { id: "time_bender", name: "Time Bender", cat: "accuracy", icon: "zap", secret: false, condition: "Solve 5 puzzles under 30 seconds." },
+      { id: "speed_demon", name: "Speed Demon", cat: "victory", icon: "flame", secret: false, condition: "Solve 15 puzzles under 30 seconds." },
+      { id: "the_flash", name: "The Flash", cat: "victory", icon: "zap", secret: false, condition: "Solve 10 puzzles under 20 seconds." },
+      { id: "daily_visitor", name: "Daily Visitor", cat: "accuracy", icon: "award", secret: false, condition: "Play on 2 consecutive days." },
+      { id: "weekly_warrior", name: "Weekly Warrior", cat: "accuracy", icon: "star", secret: false, condition: "Play on 7 consecutive days." },
+      { id: "daily_champion", name: "Daily Champion", cat: "accuracy", icon: "star", secret: false, condition: "Complete 7 Daily Challenges." },
+      { id: "monthly_master", name: "Monthly Master", cat: "victory", icon: "crown", secret: false, condition: "Complete 20 Daily Challenges." },
+      { id: "never_give_up", name: "Never Give Up", cat: "logic", icon: "shield", secret: false, condition: "Play 50 total games." },
+      { id: "century_club", name: "Century Club", cat: "victory", icon: "crown", secret: false, condition: "Play 100 total games." },
+      { id: "veteran", name: "Veteran", cat: "victory", icon: "award", secret: false, condition: "Win 100 total games." },
+      { id: "untouchable", name: "Untouchable", cat: "victory", icon: "gem", secret: false, condition: "Win 20 games with 0 losses." },
+      { id: "the_legend", name: "The Legend", cat: "victory", icon: "crown", secret: false, condition: "Unlock 25 achievements." },
+      { id: "are_you_psychic", name: "Are You Psychic?", cat: "accuracy", icon: "sparkles", secret: true, condition: "Secret: Solve a puzzle on your 1st guess." },
+      { id: "reverse_engineer", name: "Reverse Engineer", cat: "logic", icon: "lock", secret: true, condition: "Secret: Match all digits with 0 exact positions." },
+      { id: "no_second_thoughts", name: "No Second Thoughts", cat: "logic", icon: "lock", secret: true, condition: "Secret: Win a round without using Undo." },
+      { id: "the_explorer", name: "The Explorer", cat: "victory", icon: "lock", secret: true, condition: "Secret: Play all 5 game modes." },
+      { id: "night_owl", name: "Night Owl", cat: "logic", icon: "lock", secret: true, condition: "Secret: Play a game between 12:00 AM and 3:59 AM." },
+      { id: "early_bird", name: "Early Bird", cat: "accuracy", icon: "lock", secret: true, condition: "Secret: Play a game between 5:00 AM and 6:59 AM." },
+      { id: "double_trouble", name: "Double Trouble", cat: "logic", icon: "lock", secret: true, condition: "Secret: Win with Duplicate Digits turned ON." },
+      { id: "zero_hero", name: "Zero Hero", cat: "accuracy", icon: "lock", secret: true, condition: "Secret: Win a round where the secret contains 0." },
+      { id: "lucky_seven", name: "Lucky Seven", cat: "accuracy", icon: "lock", secret: true, condition: "Secret: Guess a code containing 777." },
+      { id: "secret_hunter", name: "Secret Hunter", cat: "victory", icon: "eye", secret: true, condition: "Secret: Unlock 5 secret achievements." },
+      { id: "secret_agent", name: "Secret Agent", cat: "victory", icon: "shield", secret: true, condition: "Secret: Unlock 10 secret achievements." }
+    ];
+
+    let activeAchCat = "all";
+
+    function hideLoadingOverlay() {
+      const loader = document.getElementById('loading-overlay');
+      if (loader && !loader.classList.contains('hidden')) {
+        loader.classList.add('hidden');
+      }
+    }
+
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (_e) {
+        // Ignore icon errors in restricted preview environments
+      }
+    }
+
+    function initPage() {
+      renderAchievements();
+      refreshIcons();
+      if (window.location.hash === '#number-battle') {
+        showGameDetailsView();
+      } else if (window.location.hash === '#achievements-help') {
+        showGameDetailsView('#achievements-help');
+      }
+      setTimeout(hideLoadingOverlay, 350);
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
     window.addEventListener('load', () => {
-      setTimeout(() => {
-        const loader = document.getElementById('loading-overlay');
-        if (loader) loader.classList.add('hidden');
-      }, 450);
+      refreshIcons();
+      setTimeout(hideLoadingOverlay, 150);
     });
+    // Safety net in case preview webview delays load/DOM events
+    setTimeout(() => {
+      renderAchievements();
+      refreshIcons();
+      hideLoadingOverlay();
+    }, 1200);
 
     function setTheme(themeName) {
       document.documentElement.setAttribute('data-theme', themeName);
     }
 
-    function showGameDetailsView() {
-      document.getElementById('home-view').classList.remove('active');
-      document.getElementById('game-details-view').classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      history.replaceState(null, '', '#number-battle');
+    function showGameDetailsView(anchor) {
+      const homeEl = document.getElementById('home-view');
+      const detailsEl = document.getElementById('game-details-view');
+      if (homeEl) homeEl.classList.remove('active');
+      if (detailsEl) detailsEl.classList.add('active');
+      try {
+        history.replaceState(null, '', '#number-battle');
+      } catch (_e) {}
+      renderAchievements();
+      refreshIcons();
+      if (anchor) {
+        setTimeout(() => {
+          const el = document.querySelector(anchor);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function showHomeView(anchor) {
-      document.getElementById('game-details-view').classList.remove('active');
-      document.getElementById('home-view').classList.add('active');
+      const detailsEl = document.getElementById('game-details-view');
+      const homeEl = document.getElementById('home-view');
+      if (detailsEl) detailsEl.classList.remove('active');
+      if (homeEl) homeEl.classList.add('active');
+      refreshIcons();
       if (anchor) {
         setTimeout(() => {
           const el = document.querySelector(anchor);
@@ -1249,11 +1490,14 @@
         }, 50);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        history.replaceState(null, '', window.location.pathname);
+        try {
+          history.replaceState(null, '', window.location.pathname || '#home');
+        } catch (_e) {}
       }
     }
 
     function cycleDemoTile(tile) {
+      if (!tile) return;
       if (tile.classList.contains('state-1')) {
         tile.classList.remove('state-1');
         tile.classList.add('state-2');
@@ -1264,8 +1508,39 @@
       }
     }
 
-    if (window.location.hash === '#number-battle') {
-      showGameDetailsView();
+    function setAchFilter(cat, btn) {
+      activeAchCat = cat;
+      document.querySelectorAll('.hud-filter-btn').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAchievements();
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      const input = document.getElementById('ach-search');
+      if (!grid) return;
+
+      const q = (input ? input.value : '').trim().toLowerCase();
+      const filtered = ACHIEVEMENTS_LIST.filter((ach) => {
+        const matchCat = activeAchCat === 'all' || (activeAchCat === 'secret' ? ach.secret : ach.cat === activeAchCat);
+        const matchQ = !q || ach.name.toLowerCase().includes(q) || ach.condition.toLowerCase().includes(q) || ach.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map((ach) => `
+        <div class="ach-hud-card">
+          <div class="ach-icon-wrap">
+            <i data-lucide="${ach.icon}" size="19"></i>
+          </div>
+          <div>
+            <div class="ach-cat-tag">${ach.secret ? 'SECRET • ' + ach.cat.toUpperCase() : ach.cat.toUpperCase()}</div>
+            <div class="ach-name">${ach.name}</div>
+            <div class="ach-cond">${ach.condition}</div>
+          </div>
+        </div>
+      `).join('');
+
+      refreshIcons();
     }
   </script>
 </body>
